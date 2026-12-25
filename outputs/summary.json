@@ -1,0 +1,230 @@
+{
+  "seed": 42,
+  "quick_mode": false,
+  "deployed_policy": "gbm",
+  "offline": {
+    "best_estimator": {
+      "name": "DR",
+      "clip": "50"
+    },
+    "true_values": {
+      "random": 0.12654350645968604,
+      "popularity": 0.19211501080470822,
+      "logistic": 0.29424509731318477,
+      "gbm": 0.31533434953176775,
+      "linucb": 0.2913713879975452
+    },
+    "ranking_agreement": {
+      "biased": {
+        "spearman": 0.8999999999999998,
+        "kendall": 0.7999999999999999,
+        "top_policy_correct": true
+      },
+      "uniform": {
+        "spearman": 0.9999999999999999,
+        "kendall": 0.9999999999999999,
+        "top_policy_correct": true
+      }
+    },
+    "candidate": "gbm"
+  },
+  "online": {
+    "power": {
+      "pilot": {
+        "n_users": 20000,
+        "mean": 0.2969,
+        "std": 0.2702111039576929
+      },
+      "mde_relative": 0.05,
+      "mde_absolute": 0.014845,
+      "n_per_arm": 5201,
+      "empirical_power": 0.768,
+      "covariate_correlation": 0.4681911259908109
+    },
+    "aa": {
+      "n_tests": 2000,
+      "false_positive_rate": 0.046,
+      "fpr_ci_low": 0.03765702335931109,
+      "fpr_ci_high": 0.05608365557206656,
+      "ks_p_value": 0.17764235074547796
+    },
+    "peeking_false_positive_rates": {
+      "naive (z=1.96 every look)": 0.1996,
+      "Pocock": 0.0532,
+      "O'Brien-Fleming": 0.0514
+    },
+    "experiments": [
+      {
+        "key": "experiment_1",
+        "title": "gbm vs logistic",
+        "hypothesis": "Serving ads with the gbm policy raises per-user CTR over the production logistic policy without reducing ad diversity.",
+        "control_policy": "logistic",
+        "treatment_policy": "gbm",
+        "n_per_arm_required": 5201,
+        "srm": {
+          "n_control": 5383,
+          "n_treatment": 5228,
+          "p_value": 0.1323979971585111,
+          "passed": true
+        },
+        "control_mean": 0.2968604867174438,
+        "treatment_mean": 0.32777352716143837,
+        "raw": {
+          "difference": 0.030913040443994566,
+          "relative_lift": 0.10413322697748607,
+          "t_statistic": 5.730400810420581,
+          "p_value": 1.029426742415734e-08,
+          "welch_ci": [
+            0.020338665538903965,
+            0.04148741534908516
+          ],
+          "bootstrap_ci": [
+            0.020145604179669013,
+            0.041323075166073704
+          ],
+          "relative_bootstrap_ci": [
+            0.06710652729957411,
+            0.1422288106898909
+          ]
+        },
+        "cuped": {
+          "difference": 0.025697481543524858,
+          "relative_lift": 0.08656416968009656,
+          "t_statistic": 5.464306789367598,
+          "p_value": 4.752573579269591e-08,
+          "welch_ci": [
+            0.016479129743957207,
+            0.034915833343092506
+          ],
+          "bootstrap_ci": [
+            0.016197208276142083,
+            0.03516026970635619
+          ],
+          "relative_bootstrap_ci": [
+            0.05374418427087491,
+            0.12024979169914876
+          ]
+        },
+        "cuped_theta": 1.191953659641267,
+        "covariate_correlation": 0.4895072395819224,
+        "variance_reduction_pct": 23.940234119509075,
+        "ci_width_reduction_pct": 12.82367154270413,
+        "diversity": {
+          "control": {
+            "entropy": 0.8966936585539352,
+            "top_item_share": 0.15823890024150103
+          },
+          "treatment": {
+            "entropy": 0.8641887649830616,
+            "top_item_share": 0.14104820198928844
+          }
+        },
+        "guardrails": [
+          {
+            "name": "item entropy drop (%)",
+            "value": 3.6249719467508053,
+            "limit": 10.0,
+            "passed": true
+          },
+          {
+            "name": "top item share increase",
+            "value": -0.01719069825221259,
+            "limit": 0.1,
+            "passed": true
+          }
+        ],
+        "simulation_true_lift": 0.07566194971512541,
+        "decision": "SHIP",
+        "decision_reasons": [
+          "significant CTR gain, split healthy, all guardrails passed"
+        ]
+      },
+      {
+        "key": "experiment_2",
+        "title": "routine retrain (logistic_refresh) vs logistic",
+        "hypothesis": "Retraining the production model with stronger regularisation changes per-user CTR.",
+        "control_policy": "logistic",
+        "treatment_policy": "logistic_refresh",
+        "n_per_arm_required": 5201,
+        "srm": {
+          "n_control": 5289,
+          "n_treatment": 5322,
+          "p_value": 0.7486968434361458,
+          "passed": true
+        },
+        "control_mean": 0.29873321989033846,
+        "treatment_mean": 0.29447576099210826,
+        "raw": {
+          "difference": -0.004257458898230204,
+          "relative_lift": -0.014251708932113638,
+          "t_statistic": -0.8015744666629437,
+          "p_value": 0.42281710535307276,
+          "welch_ci": [
+            -0.014668741416526028,
+            0.00615382362006562
+          ],
+          "bootstrap_ci": [
+            -0.014531080971909372,
+            0.006180116759742382
+          ],
+          "relative_bootstrap_ci": [
+            -0.047842990016978386,
+            0.02094265173316628
+          ]
+        },
+        "cuped": {
+          "difference": 0.0014426806922399615,
+          "relative_lift": 0.004829327962820985,
+          "t_statistic": 0.3094622373041014,
+          "p_value": 0.7569760117051867,
+          "welch_ci": [
+            -0.0076955097627596294,
+            0.010580871147239553
+          ],
+          "bootstrap_ci": [
+            -0.007884626549510238,
+            0.01041216648608822
+          ],
+          "relative_bootstrap_ci": [
+            -0.025817841795940433,
+            0.03551863172333589
+          ]
+        },
+        "cuped_theta": 1.1572680018208692,
+        "covariate_correlation": 0.4792479333234583,
+        "variance_reduction_pct": 22.963888295310475,
+        "ci_width_reduction_pct": 12.228004196975917,
+        "diversity": {
+          "control": {
+            "entropy": 0.8984762348057985,
+            "top_item_share": 0.15280771412365288
+          },
+          "treatment": {
+            "entropy": 0.900078276409955,
+            "top_item_share": 0.1552423900789177
+          }
+        },
+        "guardrails": [
+          {
+            "name": "item entropy drop (%)",
+            "value": -0.17830650851913957,
+            "limit": 10.0,
+            "passed": true
+          },
+          {
+            "name": "top item share increase",
+            "value": 0.0024346759552648367,
+            "limit": 0.1,
+            "passed": true
+          }
+        ],
+        "simulation_true_lift": -0.00013710917991693883,
+        "decision": "NO-SHIP",
+        "decision_reasons": [
+          "no significant difference (CUPED p = 0.757)"
+        ]
+      }
+    ]
+  },
+  "runtime_seconds": 196.7
+}

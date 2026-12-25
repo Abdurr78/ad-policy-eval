@@ -1,0 +1,85 @@
+{
+  "key": "experiment_2",
+  "title": "routine retrain (logistic_refresh) vs logistic",
+  "hypothesis": "Retraining the production model with stronger regularisation changes per-user CTR.",
+  "control_policy": "logistic",
+  "treatment_policy": "logistic_refresh",
+  "n_per_arm_required": 5201,
+  "srm": {
+    "n_control": 5289,
+    "n_treatment": 5322,
+    "p_value": 0.7486968434361458,
+    "passed": true
+  },
+  "control_mean": 0.29873321989033846,
+  "treatment_mean": 0.29447576099210826,
+  "raw": {
+    "difference": -0.004257458898230204,
+    "relative_lift": -0.014251708932113638,
+    "t_statistic": -0.8015744666629437,
+    "p_value": 0.42281710535307276,
+    "welch_ci": [
+      -0.014668741416526028,
+      0.00615382362006562
+    ],
+    "bootstrap_ci": [
+      -0.014531080971909372,
+      0.006180116759742382
+    ],
+    "relative_bootstrap_ci": [
+      -0.047842990016978386,
+      0.02094265173316628
+    ]
+  },
+  "cuped": {
+    "difference": 0.0014426806922399615,
+    "relative_lift": 0.004829327962820985,
+    "t_statistic": 0.3094622373041014,
+    "p_value": 0.7569760117051867,
+    "welch_ci": [
+      -0.0076955097627596294,
+      0.010580871147239553
+    ],
+    "bootstrap_ci": [
+      -0.007884626549510238,
+      0.01041216648608822
+    ],
+    "relative_bootstrap_ci": [
+      -0.025817841795940433,
+      0.03551863172333589
+    ]
+  },
+  "cuped_theta": 1.1572680018208692,
+  "covariate_correlation": 0.4792479333234583,
+  "variance_reduction_pct": 22.963888295310475,
+  "ci_width_reduction_pct": 12.228004196975917,
+  "diversity": {
+    "control": {
+      "entropy": 0.8984762348057985,
+      "top_item_share": 0.15280771412365288
+    },
+    "treatment": {
+      "entropy": 0.900078276409955,
+      "top_item_share": 0.1552423900789177
+    }
+  },
+  "guardrails": [
+    {
+      "name": "item entropy drop (%)",
+      "value": -0.17830650851913957,
+      "limit": 10.0,
+      "passed": true
+    },
+    {
+      "name": "top item share increase",
+      "value": 0.0024346759552648367,
+      "limit": 0.1,
+      "passed": true
+    }
+  ],
+  "simulation_true_lift": -0.00013710917991693883,
+  "decision": "NO-SHIP",
+  "decision_reasons": [
+    "no significant difference (CUPED p = 0.757)"
+  ]
+}

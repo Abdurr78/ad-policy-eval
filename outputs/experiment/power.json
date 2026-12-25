@@ -1,0 +1,12 @@
+{
+  "pilot": {
+    "n_users": 20000,
+    "mean": 0.2969,
+    "std": 0.2702111039576929
+  },
+  "mde_relative": 0.05,
+  "mde_absolute": 0.014845,
+  "n_per_arm": 5201,
+  "empirical_power": 0.768,
+  "covariate_correlation": 0.4681911259908109
+}

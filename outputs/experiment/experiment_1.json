@@ -1,0 +1,85 @@
+{
+  "key": "experiment_1",
+  "title": "gbm vs logistic",
+  "hypothesis": "Serving ads with the gbm policy raises per-user CTR over the production logistic policy without reducing ad diversity.",
+  "control_policy": "logistic",
+  "treatment_policy": "gbm",
+  "n_per_arm_required": 5201,
+  "srm": {
+    "n_control": 5383,
+    "n_treatment": 5228,
+    "p_value": 0.1323979971585111,
+    "passed": true
+  },
+  "control_mean": 0.2968604867174438,
+  "treatment_mean": 0.32777352716143837,
+  "raw": {
+    "difference": 0.030913040443994566,
+    "relative_lift": 0.10413322697748607,
+    "t_statistic": 5.730400810420581,
+    "p_value": 1.029426742415734e-08,
+    "welch_ci": [
+      0.020338665538903965,
+      0.04148741534908516
+    ],
+    "bootstrap_ci": [
+      0.020145604179669013,
+      0.041323075166073704
+    ],
+    "relative_bootstrap_ci": [
+      0.06710652729957411,
+      0.1422288106898909
+    ]
+  },
+  "cuped": {
+    "difference": 0.025697481543524858,
+    "relative_lift": 0.08656416968009656,
+    "t_statistic": 5.464306789367598,
+    "p_value": 4.752573579269591e-08,
+    "welch_ci": [
+      0.016479129743957207,
+      0.034915833343092506
+    ],
+    "bootstrap_ci": [
+      0.016197208276142083,
+      0.03516026970635619
+    ],
+    "relative_bootstrap_ci": [
+      0.05374418427087491,
+      0.12024979169914876
+    ]
+  },
+  "cuped_theta": 1.191953659641267,
+  "covariate_correlation": 0.4895072395819224,
+  "variance_reduction_pct": 23.940234119509075,
+  "ci_width_reduction_pct": 12.82367154270413,
+  "diversity": {
+    "control": {
+      "entropy": 0.8966936585539352,
+      "top_item_share": 0.15823890024150103
+    },
+    "treatment": {
+      "entropy": 0.8641887649830616,
+      "top_item_share": 0.14104820198928844
+    }
+  },
+  "guardrails": [
+    {
+      "name": "item entropy drop (%)",
+      "value": 3.6249719467508053,
+      "limit": 10.0,
+      "passed": true
+    },
+    {
+      "name": "top item share increase",
+      "value": -0.01719069825221259,
+      "limit": 0.1,
+      "passed": true
+    }
+  ],
+  "simulation_true_lift": 0.07566194971512541,
+  "decision": "SHIP",
+  "decision_reasons": [
+    "significant CTR gain, split healthy, all guardrails passed"
+  ]
+}
